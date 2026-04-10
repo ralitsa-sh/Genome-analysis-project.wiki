@@ -1,4 +1,4 @@
-**Aim of the project**
+```**Aim of the project**```
 
 The aim of this project is to re-analyze and integrate genomic, transcriptomic (RNA-seq), and functional genomic (Tn-seq) data from Enterococcus faecium strain E745 in order to identify genes that are essential for survival and growth in human serum.
 
