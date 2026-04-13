@@ -12,7 +12,10 @@ This will be achieved by:
 * analysing RNA-seq data under different growth conditions,
 * and comparing genomic features with related strains.
 
-In addition to the core analyses, plasmid identification and evaluation of antibiotic resistance potential will be performed to investigate the presence of mobile genetic elements and resistance genes that may contribute to pathogenicity and survival in serum.
+In addition to the core analyses, the following extra analyses will be performed:
+
+* Plasmid identification: Detection and characterization of plasmid-associated sequences within the genome assembly to identify mobile genetic elements that may contribute to adaptation and horizontal gene transfer.
+* Antibiotic resistance potential assessment: Screening of genomic data for known antibiotic resistance genes in order to evaluate the resistance potential and clinical relevance of E. faecium E745.
 
 ### **Biological Questions to Be Addressed:**
 Which genes are differentially expressed when E. faecium grows in human serum compared to rich medium (BHI)?
@@ -22,13 +25,6 @@ Which genes are essential for bacterial fitness and survival in human serum cond
 Which metabolic and regulatory pathways are most important for adaptation to bloodstream-like environments?
 
 Which genes or pathways may contribute to virulence and host adaptation during systemic infection?
-
-### **Extra Analyses**
-
-In addition to the main multi-omics integration, two complementary analyses will be performed:
-
-* Plasmid identification: Detection and characterization of plasmid-associated sequences within the genome assembly to identify mobile genetic elements that may contribute to adaptation and horizontal gene transfer.
-* Antibiotic resistance potential assessment: Screening of genomic data for known antibiotic resistance genes in order to evaluate the resistance potential and clinical relevance of E. faecium E745.
 
 ## **Analyses and Softwares**
 1. Reads quality control - **FastQC**
