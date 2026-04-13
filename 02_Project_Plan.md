@@ -4,9 +4,15 @@ This project is based on the study:
 
 **“RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum”**
 
-The aim of this project is to re-analyze and integrate genomic, transcriptomic (RNA-seq), and functional genomic (Tn-seq) datasets from Enterococcus faecium strain E745 in order to identify genes and molecular mechanisms that are important for bacterial survival and growth in human serum.
+The aim of this project is to reconstruct and re-analyze the genome and transcriptomic data of Enterococcus faecium E745 in order to better understand the genetic and molecular mechanisms that enable its growth and survival in human serum.
 
-By combining genome-level information, gene expression data, and functional fitness profiling, this project aims to provide a comprehensive view of how E. faecium adapts to host-like environments and how these adaptations may contribute to systemic infection and pathogenicity.
+This will be achieved by: 
+
+* assembling and annotating the genome,
+* analysing RNA-seq data under different growth conditions,
+* and comparing genomic features with related strains.
+
+In addition to the core analyses, plasmid identification and evaluation of antibiotic resistance potential will be performed to investigate the presence of mobile genetic elements and resistance genes that may contribute to pathogenicity and survival in serum.
 
 ### **Biological Questions to Be Addressed:**
 Which genes are differentially expressed when E. faecium grows in human serum compared to rich medium (BHI)?
