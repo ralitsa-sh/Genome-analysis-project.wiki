@@ -47,30 +47,8 @@ Which genes or pathways may contribute to virulence and host adaptation during s
 
 ### Workflow diagram
 
-```mermaid
-flowchart TD
+<img width="1154" height="1071" alt="Workflow_diagram drawio" src="https://github.com/user-attachments/assets/bdca6059-ac5e-4fba-aaec-3e13a5a23450" />
 
-PB[PacBio DNA reads] --> ASM[Genome assembly (Canu)]
-ASM --> EVAL[Assembly evaluation (QUAST)]
-EVAL --> ANN[Annotation (Prokka)]
-ANN --> HOM[Homology search (BLASTn)]
-
-RX[RNA-seq Illumina reads] --> QC1[FastQC]
-QC1 --> TRIM[Trimmomatic]
-TRIM --> QC2[FastQC]
-QC2 --> MAP[Mapping (BWA)]
-
-ANN --> MAP
-MAP --> SAM[SAMtools processing]
-SAM --> CNT[Read counting (HTSeq)]
-CNT --> DE[Expression analysis (DESeq2)]
-
-ANN --> VIS[Genome visualisation (IGV / ACT)]
-MAP --> VIS
-
-ASM --> PLASMID[Plasmid identification (BLAST)]
-ANN --> RES[Antibiotic resistance (ResFinder)]
-```
 
 ## **Time Bottlenecks in the Analysis Pipeline**
 Several steps may represent time bottlenecks. The most computationally intensive step is genome assembly using Canu, which can take many hours. RNA assembly with Trinity is also time- and memory-intensive. Additionally, read mapping with BWA, followed by SAMtools and HTSeq, can be time-consuming, especially with multiple samples.
