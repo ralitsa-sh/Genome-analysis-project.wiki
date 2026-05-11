@@ -1,76 +1,64 @@
-## 1. Canu genome assembly
+## 1. Reads quality control (FastQC)
 
-I wrote a batch script to assemble the PacBio reads using Canu.
+### tool used
+### what it checks
+### main result (quality, adapters, duplication)
+### interpretation:
 
-### Script location:
-code/2_canu_assembly.sh
+data quality acceptable?
+any issues?
 
-### Parameters:
-- genomeSize = 3m
-- maxThreads = 4
-- maxMemory = 16
-- useGrid = false
+## 2. Preprocessing (Trimmomatic)
+what was removed
+why trimming is needed
+effect on data
 
-### Input data:
-PacBio reads from SRA (6 FASTQ.gz files)
+👉 key message:
 
-### Goal:
-Assemble Enterococcus faecium genome and plasmids.
+improved quality, removed adapters/low-quality bases
 
+🟦 3. Genome assembly (Canu)
+assembly created from reads
+mention contigs/scaffolds (if you have stats)
 
-## 2. Prokka genome annotation
+👉 result:
 
-I wrote a batch script to annotate the assembled genome using Prokka after completing the Canu assembly.
+genome assembled successfully (or fragmented etc.)
+🟦 4. Assembly evaluation (QUAST)
+N50, genome size, contig number
 
-### Script location:
-code/4_prokka_annotation.sh
+👉 interpretation:
 
-### Input data:
-Assembled genome from Canu:
-efaecium.contigs.fasta
+good assembly vs fragmented assembly
+🟦 5. Annotation (Prokka)
+genes predicted
+functional annotation
 
-### Key parameters:
+👉 result:
 
---kingdom Bacteria → bacterial gene models
+number of CDS, rRNA, tRNA
+🟦 6. Homology search (BLASTn)
+what was compared
+what matches found
+🟦 7. Mapping (BWA + SAMtools)
+reads aligned to reference
+mapping rate
 
---outdir annotation_prokka/prokka_results → output directory for all annotation files
+👉 key interpretation:
 
---prefix genome_annotation → naming prefix for output files
+good alignment = good assembly/reference match
+🟦 8. Expression (HTSeq + DESeq2)
+counts
+differential expression
 
---locustag GENOME → gene identifier prefix
+👉 interpretation:
 
-### Goal:
-
-To annotate the assembled Enterococcus faecium genome by identifying:
-
-protein-coding genes (CDS)
-
-rRNA and tRNA genes
-
-functional gene predictions
-
-genomic features in standard formats (GFF3, GenBank, FASTA)
-
-### Output files include:
-
-.gff → genome annotation file (used for visualization and downstream analysis)
-
-.faa → predicted protein sequences
-
-.ffn → nucleotide sequences of coding genes
-
-.tsv → tabular gene annotation summary
-
-.gbk → GenBank-formatted annotation file
-
-### Purpose in the pipeline:
-
-This step converts the raw genome assembly into a functionally annotated genome, which is then used for downstream analysis such as:
-
-read mapping and coverage per gene
-
-functional gene interpretation
-
-comparative genomics
-
-detection of biologically relevant features (e.g. resistance or metabolic genes)
+up/down regulated genes
+🟦 9. Visualization (IGV)
+confirm mapping visually
+inspect coverage, variants
+🟦 10. Extra analyses
+Plasmids (BLAST)
+presence/absence
+Antibiotic resistance (ResFinder)
+resistance genes detected or not
