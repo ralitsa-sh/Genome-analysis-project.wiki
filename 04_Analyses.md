@@ -1,12 +1,15 @@
-## 1. Reads quality control (FastQC)
+## 1. Reads preprocessing: RNA-seq trimming + quality check (before and after) 
 
-### tool used
-### what it checks
-### main result (quality, adapters, duplication)
-### interpretation:
-
-data quality acceptable?
-any issues?
+### Tool used: FastQC
+### What it checks:
+FastQC evaluates the quality of raw and processed sequencing reads. It reports several metrics including per-base sequence quality, GC content, sequence length distribution, presence of adapter contamination, duplication levels, and overrepresented sequences. 
+### Main result (quality, adapters, duplication):
+Before trimming, the reads showed decreased quality toward the ends of reads and signs of adapter contamination. After trimming with Trimmomatic, overall base quality improved, adapter sequences were removed or greatly reduced, and sequence length distribution became more consistent. Some level of duplication remained, which is expected in RNA-seq data due to highly expressed genes.
+### Interpretation:
+After trimming the data quality is acceptable for downstream analysis (mapping and expression analysis).
+Some residual duplication is present, which is typical for RNA-seq and not necessarily problematic.
+Minor variation in read length remains after trimming, which is expected.
+If any samples still show slightly lower quality tails, this is usually handled well by aligners like BWA.
 
 ## 2. Preprocessing (Trimmomatic)
 what was removed
