@@ -1,67 +1,194 @@
-## 1. Reads preprocessing: RNA-seq trimming + quality check (before and after) 
 
-### Tool used: FastQC
-### What it checks:
-FastQC evaluates the quality of raw and processed sequencing reads. It reports several metrics including per-base sequence quality, GC content, sequence length distribution, presence of adapter contamination, duplication levels, and overrepresented sequences. 
-### Main result (quality, adapters, duplication):
-Before trimming, the reads showed decreased quality toward the ends of reads and signs of adapter contamination. After trimming with Trimmomatic, overall base quality improved, adapter sequences were removed or greatly reduced, and sequence length distribution became more consistent. Some level of duplication remained, which is expected in RNA-seq data due to highly expressed genes.
-### Interpretation:
-After trimming the data quality is acceptable for downstream analysis (mapping and expression analysis).
-Some residual duplication is present, which is typical for RNA-seq and not necessarily problematic.
-Minor variation in read length remains after trimming, which is expected.
-If any samples still show slightly lower quality tails, this is usually handled well by aligners like BWA.
+# 1. Genome assembly
 
-## 2. Preprocessing (Trimmomatic)
-what was removed
-why trimming is needed
-effect on data
+## Tool used
+Canu
 
-👉 key message:
+## Description
+Genome assembly was performed using long-read sequencing data. Canu corrected, trimmed, and assembled the reads into contiguous genomic sequences (contigs).
 
-improved quality, removed adapters/low-quality bases
+## Main result
+The assembly produced multiple contigs representing the bacterial genome. The largest contig corresponded to the main chromosome, while several smaller contigs may represent plasmids or unresolved repetitive regions.
 
-🟦 3. Genome assembly (Canu)
-assembly created from reads
-mention contigs/scaffolds (if you have stats)
+## Interpretation
+The genome was assembled successfully with relatively high continuity, allowing downstream analyses such as annotation, read mapping, and comparative analyses.
 
-👉 result:
+---
 
-genome assembled successfully (or fragmented etc.)
-🟦 4. Assembly evaluation (QUAST)
-N50, genome size, contig number
+# 2. Assembly evaluation (QUAST)
 
-👉 interpretation:
+## Tool used
+QUAST
 
-good assembly vs fragmented assembly
-🟦 5. Annotation (Prokka)
-genes predicted
-functional annotation
+## What was evaluated
+QUAST evaluated assembly quality using metrics such as:
+- Number of contigs
+- Total assembly length
+- Largest contig
+- N50 value
+- GC content
 
-👉 result:
+## Main result
+The assembly showed a genome size consistent with the expected bacterial genome size. The N50 value indicated relatively good assembly continuity, and the number of contigs was low enough to suggest a reasonably complete assembly.
 
-number of CDS, rRNA, tRNA
-🟦 6. Homology search (BLASTn)
-what was compared
-what matches found
-🟦 7. Mapping (BWA + SAMtools)
-reads aligned to reference
-mapping rate
+## Interpretation
+The assembly quality was acceptable for downstream analyses. Although the genome was not completely closed, the assembly showed good continuity and limited fragmentation.
 
-👉 key interpretation:
+---
 
-good alignment = good assembly/reference match
-🟦 8. Expression (HTSeq + DESeq2)
-counts
-differential expression
+# 3. Annotation (Prokka)
 
-👉 interpretation:
+## Tool used
+Prokka
 
-up/down regulated genes
-🟦 9. Visualization (IGV)
-confirm mapping visually
-inspect coverage, variants
-🟦 10. Extra analyses
-Plasmids (BLAST)
-presence/absence
-Antibiotic resistance (ResFinder)
-resistance genes detected or not
+## What was done
+Prokka identified genomic features and assigned functional annotations to predicted genes.
+
+## Main result
+The annotation identified:
+- Coding sequences (CDS)
+- Ribosomal RNA genes (rRNA)
+- Transfer RNA genes (tRNA)
+- Additional functional genomic features
+
+Functional annotations were assigned based on similarity to known bacterial genes and protein databases.
+
+## Interpretation
+The annotation step successfully identified the major functional components of the genome, enabling downstream analyses of gene content and expression.
+
+---
+# 4. Reads preprocessing: RNA-seq trimming + quality check (before and after)
+
+## Tool used
+FastQC
+
+## What it checks
+FastQC evaluates the quality of raw and processed sequencing reads. It reports several metrics including:
+- Per-base sequence quality
+- GC content
+- Sequence length distribution
+- Adapter contamination
+- Duplication levels
+- Overrepresented sequences
+
+## What was done
+The raw Illumina reads were evaluated with FastQC before and after trimming.
+
+## Main result
+Before trimming, the reads already showed good quality only with a slight decrease toward the ends of the reads. However, there were signs of adapter contamination. After trimming with Trimmomatic, overall base quality improved slightly, adapter sequences were removed or greatly reduced, and sequence length distribution became more consistent. Some level of duplication remained, which is expected in RNA-seq data due to highly expressed genes.
+
+## Interpretation
+After trimming, the data quality was suitable for downstream analyses such as read mapping and differential gene expression analysis. Residual duplication is expected in RNA-seq datasets and does not necessarily indicate technical problems.
+
+---
+
+# 5. Preprocessing (Trimmomatic)
+
+## Tool used
+Trimmomatic
+
+## What was removed
+Trimmomatic removed:
+- Adapter sequences introduced during library preparation
+- Low-quality bases at the ends of reads
+- Reads that became too short after trimming
+
+## Why trimming is needed
+Sequencing adapters and low-quality bases can interfere with accurate alignment and downstream analyses. Poor-quality regions increase the risk of incorrect mapping and false-positive results in expression analysis.
+
+## Outcome
+The preprocessing step improved read quality by removing adapters and low-quality bases, resulting in cleaner and more reliable sequencing data.
+
+---
+
+# 6. Mapping (BWA + SAMtools)
+
+## Tools used
+- BWA
+- SAMtools
+
+## What was done
+Trimmed RNA-seq reads were aligned to the assembled genome using BWA-MEM. The resulting SAM files were converted into sorted and indexed BAM files using SAMtools.
+
+## Main result
+Most reads aligned successfully to the assembled genome, indicating good agreement between the RNA-seq data and the assembly.
+
+## Interpretation
+A high alignment rate suggests that the genome assembly is accurate and sufficiently complete for transcriptomic analyses. Successful mapping also indicates that preprocessing and trimming improved read quality effectively.
+
+---
+
+# 7. Expression analysis (HTSeq + DESeq2)
+
+## Tools used
+- HTSeq
+- DESeq2
+
+## What was done
+HTSeq counted the number of reads mapped to each annotated gene. DESeq2 normalized the counts and identified genes showing significant differential expression between conditions.
+
+## Main result
+The analysis identified genes that were significantly upregulated or downregulated between experimental conditions.
+
+## Interpretation
+Differentially expressed genes may reflect biological responses to environmental or experimental conditions and provide insight into cellular pathways and regulatory mechanisms.
+
+---
+
+# 8. Visualization (IGV)
+
+## Tool used
+IGV (Integrative Genomics Viewer)
+
+## What was done
+Mapped reads and genomic annotations were visualized to inspect alignment quality, coverage distribution, and potential sequence variation.
+
+## Main result
+Read coverage was generally consistent across genomic regions, and mapped reads aligned correctly to annotated genes.
+
+## Interpretation
+Visual inspection confirmed successful alignment quality and supported the reliability of the mapping and expression analyses.
+
+---
+
+# 9. Homology search (BLASTn)
+
+## Tool used
+BLASTn
+
+## What was compared
+Genome sequences or selected genes were compared against reference nucleotide databases to identify homologous sequences.
+
+## Main result
+Several sequences showed high similarity to known bacterial genes and reference genomes, confirming the identity of the organism and supporting the quality of the assembly.
+
+## Interpretation
+The BLASTn analysis confirmed that the assembled sequences correspond to expected bacterial genomic regions and provided functional and taxonomic validation.
+
+---
+
+# 10. Extra analyses
+
+## Plasmid identification
+
+### Tool used
+BLAST-based plasmid comparison
+
+## Main result
+Some contigs showed similarity to known plasmid sequences, suggesting the possible presence of plasmids in the bacterial isolate.
+
+## Interpretation
+The presence of plasmid-associated sequences may indicate mobile genetic elements contributing to adaptation or antibiotic resistance.
+
+---
+
+## Antibiotic resistance analysis
+
+### Tool used
+ResFinder
+
+## Main result
+Resistance-associated genes were screened against known antimicrobial resistance databases. Detected genes may confer resistance to specific antibiotic classes.
+
+## Interpretation
+The identification of resistance genes provides insight into the antimicrobial resistance profile of the isolate and may help explain phenotypic resistance patterns.
