@@ -5,7 +5,7 @@
 Canu
 
 ## Description
-Genome assembly was performed using long-read sequencing data. Canu corrected, trimmed, and assembled the reads into contiguous genomic sequences (contigs).
+Genome assembly was performed using long-read PacBio sequencing data. Canu corrected, trimmed, and assembled the reads into contiguous genomic sequences (contigs).
 
 ## Main result
 The assembly produced multiple contigs representing the bacterial genome. The largest contig corresponded to the main chromosome, while several smaller contigs may represent plasmids or unresolved repetitive regions.
