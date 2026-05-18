@@ -25,7 +25,9 @@ Largest contig: ~2,763,566 bp
 
 Unassembled sequences: 33 (169,922 bp)
 
-The assembled genome is highly consistent with the previously published closed genome of E. faecium E745, particularly the chromosome (~2.76 Mb), which closely matches the reported size of 2,765,010 bp (Author et al., Year).
+## Discussion
+
+The assembled genome is highly consistent with the previously published closed genome of E. faecium E745, particularly the chromosome (~2.76 Mb), which closely matches the reported size of 2,765,010 bp (Zhang et al. BMC Genomics (2017)).
 ---
 
 # 2. Assembly evaluation (QUAST)
@@ -33,8 +35,8 @@ The assembled genome is highly consistent with the previously published closed g
 ## Tool used
 QUAST
 
-## What was evaluated
-QUAST evaluated assembly quality using metrics such as:
+## Description
+QUAST evaluated the genome assembly quality using the following metrics:
 - Number of contigs
 - Total assembly length
 - Largest contig
@@ -42,7 +44,7 @@ QUAST evaluated assembly quality using metrics such as:
 - GC content
 
 ## Main result
-The assembly showed a genome size consistent with the expected bacterial genome size. The N50 value indicated relatively good assembly continuity, and the number of contigs was low enough to suggest a reasonably complete assembly.
+The QUAST analysis shows a highly contiguous assembly dominated by a single chromosome-sized contig (~2.76 Mb), representing a near-complete genome of ~3.14 Mb, but with 9 contigs indicating that the genome is not fully closed and likely contains unresolved plasmid or repetitive regions.
 
 ## Assembly statistics
 
@@ -68,8 +70,8 @@ Number of contigs ≥10 kb: 9
 
 Number of Ns: 0
 
-## Interpretation
-The assembly quality was acceptable for downstream analyses. Although the genome was not completely closed, the assembly showed good continuity and limited fragmentation.
+## Discussion
+The QUAST results indicate a highly contiguous but not fully closed genome assembly. There is a single dominant contig (~2.76 Mb) that likely represents the chromosome. The rest 8 contigs may be additional genomic elements, such as plasmids or unresolved regions. Although the genome was not completely closed, the assembly showed good continuity and limited fragmentation.
 
 ---
 
@@ -78,7 +80,7 @@ The assembly quality was acceptable for downstream analyses. Although the genome
 ## Tool used
 Prokka
 
-## What was done
+## Description
 Prokka identified genomic features and assigned functional annotations to predicted genes.
 
 ## Main result
@@ -90,7 +92,7 @@ The annotation identified:
 
 Functional annotations were assigned based on similarity to known bacterial genes and protein databases.
 
-## Interpretation
+## Discussion
 The annotation step successfully identified the major functional components of the genome, enabling downstream analyses of gene content and expression.
 
 ---
@@ -99,7 +101,7 @@ The annotation step successfully identified the major functional components of t
 ## Tool used
 FastQC
 
-## What it checks
+## Description
 FastQC evaluates the quality of raw and processed sequencing reads. It reports several metrics including:
 - Per-base sequence quality
 - GC content
