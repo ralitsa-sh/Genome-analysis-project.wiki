@@ -2,8 +2,6 @@
 ### **Biological Questions to Be Addressed:**
 Which genes are differentially expressed when E. faecium grows in human serum compared to rich medium (BHI)?
 
-Which genes are essential for bacterial fitness and survival in human serum conditions?
-
 Which metabolic and regulatory pathways are most important for adaptation to bloodstream-like environments?
 
 Which genes or pathways may contribute to virulence and host adaptation during systemic infection?
@@ -33,9 +31,9 @@ Which genes or pathways may contribute to virulence and host adaptation during s
 
 
 ## **Time Bottlenecks in the Analysis Pipeline**
-Several steps may represent time bottlenecks. The most computationally intensive step is genome assembly using Canu, which can take many hours. RNA assembly with Trinity is also time- and memory-intensive. Additionally, read mapping with BWA, followed by SAMtools and HTSeq, can be time-consuming, especially with multiple samples.
+Several steps may represent time bottlenecks. A computationally intensive step is genome assembly using Canu, which can take many hours. Additionally, read mapping with BWA, followed by SAMtools and HTSeq, can be time-consuming, especially with multiple samples.
 
-Overall, the main bottlenecks are genome assembly, RNA assembly, and repeated mapping steps, which require significant computational time.
+Overall, the main bottlenecks are genome assembly and repeated mapping steps, which require significant computational time.
 
 ## **Project Time Frame and Checkpoints**
 
@@ -82,7 +80,7 @@ This project involves handling both genomic and transcriptomic sequencing data d
 
 **1. Genomic Data (Genome Assembly)**
 
-This dataset is used for de novo genome assembly using PacBio long reads (Canu).
+This dataset is used for de novo genome assembly using PacBio long reads.
 
 PacBio long-read sequencing data
 
@@ -115,7 +113,7 @@ RNA-seq – Serum condition
 
 ## **Project Organization**
 
-<img width="816" height="613" alt="image" src="https://github.com/user-attachments/assets/a06c1d46-641c-49ae-960f-fe4e74b17a0a" />
+<img width="365" height="726" alt="image" src="https://github.com/user-attachments/assets/1412b398-a16b-449c-9e05-7894effdad25" />
 
 
 
