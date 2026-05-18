@@ -8,11 +8,24 @@ Canu
 Genome assembly was performed using long-read PacBio sequencing data. Canu corrected, trimmed, and assembled the reads into contiguous genomic sequences (contigs).
 
 ## Main result
-The assembly produced multiple contigs representing the bacterial genome. The largest contig corresponded to the main chromosome, while several smaller contigs may represent plasmids or unresolved repetitive regions.
+The assembly produced multiple contigs representing the bacterial genome. The largest contig corresponded to the main chromosome, while several smaller contigs may represent plasmids or unresolved repetitive regions. The most important output file is efaecium.contigs.fasta, which contains the final assembled genome contigs used for downstream analyses.
 
-## Interpretation
-The genome was assembled successfully with relatively high continuity, allowing downstream analyses such as annotation, read mapping, and comparative analyses.
 
+## Assembly Statistics
+
+Reads: 100,836
+
+Total bases: 533,813,323 bp
+
+Number of contigs: 8
+
+Total assembly size: ~3,120,549 bp (3.12 Mb)
+
+Largest contig: ~2,763,566 bp
+
+Unassembled sequences: 33 (169,922 bp)
+
+The assembled genome is highly consistent with the previously published closed genome of E. faecium E745, particularly the chromosome (~2.76 Mb), which closely matches the reported size of 2,765,010 bp (Author et al., Year).
 ---
 
 # 2. Assembly evaluation (QUAST)
@@ -30,6 +43,30 @@ QUAST evaluated assembly quality using metrics such as:
 
 ## Main result
 The assembly showed a genome size consistent with the expected bacterial genome size. The N50 value indicated relatively good assembly continuity, and the number of contigs was low enough to suggest a reasonably complete assembly.
+
+## Assembly statistics
+
+Number of contigs: 9
+
+Total assembly length: 3,135,564 bp (~3.14 Mb)
+
+N50: 2,763,566 bp
+
+L50: 1
+
+N90: 216,000 bp
+
+GC content: 37.79%
+
+Contigs ≥50 kb: 2
+
+Contigs ≥25 kb: 4
+
+Number of contigs ≥1 kb: 9
+
+Number of contigs ≥10 kb: 9
+
+Number of Ns: 0
 
 ## Interpretation
 The assembly quality was acceptable for downstream analyses. Although the genome was not completely closed, the assembly showed good continuity and limited fragmentation.
