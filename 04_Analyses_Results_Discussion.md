@@ -188,19 +188,75 @@ Overall, the high mapping rates support the suitability of this dataset for down
 # 7. Expression analysis
 
 ## Tools used
-- HTSeq
-- DESeq2
+
+* HTSeq
+* DESeq2
 
 ## What was done
-HTSeq counted the number of reads mapped to each annotated gene. DESeq2 normalized the counts and identified genes showing significant differential expression between conditions.
 
-## Main result
-The analysis identified genes that were significantly upregulated or downregulated between experimental conditions.
+RNA-seq reads were quantified using HTSeq, which counted the number of reads mapped to each annotated gene in the reference genome. Read count files from biological replicates were merged into a combined count matrix containing samples from both BH and Serum conditions.
+
+Differential gene expression analysis was then performed using DESeq2 in R. Counts were normalized to account for sequencing depth and library size differences between samples. Genes with very low total counts were filtered out prior to analysis.
+
+DESeq2 modeled expression differences between BH and Serum conditions and calculated:
+
+- normalized expression levels
+- log2 fold changes
+- adjusted p-values using Benjamini–Hochberg correction
+
+Genes were considered significantly differentially expressed when:
+
+- adjusted p-value < 0.05
+- |log2FoldChange| > 1
+
+## Main results and plots
+
+### PCA analysis
+
+The PCA plot showed clustering of biological replicates according to experimental condition, indicating reproducibility between samples and distinct transcriptional profiles between BH and Serum conditions.
+
+<img width="1090" height="777" alt="image" src="https://github.com/user-attachments/assets/59398436-2edb-48c4-bbfd-11b951fdea89" />
+
+
+### Volcano plot
+
+The volcano plot summarizes differential gene expression between Serum and BH conditions. Genes with significant expression changes are highlighted according to fold change and statistical significance.
+
+- Red points represent genes upregulated in Serum
+- Blue points represent genes upregulated in BH
+- Grey points represent non-significant genes
+
+<img width="1066" height="797" alt="image" src="https://github.com/user-attachments/assets/cdb08d0c-c70e-4e19-bc1e-89b7a2528833" />
+
+
+### Heatmap of top differentially expressed genes
+
+A heatmap of the top 50 significantly differentially expressed genes demonstrated clear clustering of samples according to condition and highlighted distinct expression patterns between BH and Serum samples.
+
+<img width="651" height="865" alt="image" src="https://github.com/user-attachments/assets/10b5ad20-01a2-4bec-804e-67d740f07bc1" />
+
 
 ## Interpretation
-Differentially expressed genes may reflect biological responses to environmental or experimental conditions and provide insight into cellular pathways and regulatory mechanisms.
 
----
+The differential expression analysis identified genes with significantly altered expression between BH and Serum conditions, suggesting transcriptional adaptation to environmental changes.
+
+Genes upregulated in Serum may be associated with stress response, nutrient adaptation, transport systems, or metabolic regulation, whereas genes upregulated in BH may reflect growth-related cellular processes optimized for rich medium conditions.
+
+Clustering observed in the PCA and heatmap analyses indicated strong reproducibility among biological replicates and clear separation between experimental conditions.
+
+
+## Discussion
+
+The DESeq2 analysis successfully identified transcriptional differences between BH and Serum growth conditions. Biological replicates clustered consistently, indicating good experimental reproducibility and reliable normalization.
+
+The separation between conditions observed in PCA and heatmap analyses suggests that the environmental conditions strongly influenced gene expression profiles. Differentially expressed genes may reflect altered metabolic activity, stress adaptation, nutrient utilization, or regulatory responses.
+
+However, several limitations should be considered:
+
+- only a limited number of biological replicates were analyzed
+- transcript abundance does not necessarily correspond directly to protein abundance
+- functional validation of identified genes was outside the scope of this study
+
 
 # 8. Visualization (IGV)
 
